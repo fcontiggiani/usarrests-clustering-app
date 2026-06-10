@@ -103,7 +103,7 @@ git init
 git add .
 git commit -m "Agregar app Shiny de clustering con USArrests"
 git branch -M main
-git remote add origin https://github.com/fcontiggiani/cluster_usarrests.git
+git remote add origin https://github.com/fcontiggiani/usarrests-clustering-app.git
 git push -u origin main
 ```
 
