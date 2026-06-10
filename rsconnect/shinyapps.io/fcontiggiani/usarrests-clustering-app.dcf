@@ -1,0 +1,12 @@
+name: usarrests-clustering-app
+title: usarrests-clustering-app
+username: fcontiggiani
+account: fcontiggiani
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 17491350
+bundleId: 12108483
+url: https://fcontiggiani.shinyapps.io/usarrests-clustering-app/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE

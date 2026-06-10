@@ -94,12 +94,53 @@ Tambien se puede abrir el archivo `app.R` en RStudio y presionar **Run App**.
    - El plano PCA resume el espacio multivariado en dos dimensiones.
    - Las regiones coloreadas son una aproximacion visual por cercania al centroide de cada cluster en el plano PCA.
 
+
+## Subir a GitHub
+
+Crear un repositorio nuevo y ejecutar desde la terminal:
+
+```bash
+git init
+git add .
+git commit -m "Agregar app Shiny de clustering con USArrests"
+git branch -M main
+git remote add origin https://github.com/USUARIO/NOMBRE-DEL-REPOSITORIO.git
+git push -u origin main
+```
+
+Reemplazar `USUARIO` y `NOMBRE-DEL-REPOSITORIO` por los datos del repositorio creado.
+
 ## Notas metodologicas
 
 - La decision de estandarizar modifica fuertemente los resultados cuando las variables tienen escalas distintas.
 - K-Means no usa la distancia seleccionada en el panel, porque su formulacion clasica optimiza distancia euclidea respecto de centroides.
 - En el clustering jerarquico, la distancia seleccionada impacta directamente en el dendograma y en los grupos obtenidos.
 - Las regiones del grafico PCA son una representacion bidimensional aproximada; la asignacion real de clusters se calcula en el espacio de variables completo.
+
+# Campo "Enlace jerárquico"
+
+El campo **"Enlace jerárquico"** define cómo se calcula la distancia entre grupos de observaciones cuando se selecciona el método **jerárquico aglomerativo**.
+
+En el clustering jerárquico, al inicio cada estado de `USArrests` funciona como un cluster individual. Luego, el algoritmo fusiona progresivamente los clusters más parecidos. El criterio de enlace responde a la pregunta: **“¿cómo mido qué tan lejos está un cluster de otro?”**.
+
+Este campo afecta principalmente:
+
+- la forma del dendrograma;
+- el orden de las fusiones entre estados o grupos de estados;
+- la asignación final de clusters al cortar el dendrograma en un número determinado de grupos.
+
+Opciones disponibles en la app:
+
+| Enlace | Interpretación |
+|---|---|
+| `complete` | Calcula la distancia entre dos clusters usando los puntos más alejados entre sí. Tiende a formar clusters compactos. |
+| `single` | Usa los puntos más cercanos entre dos clusters. Puede generar cadenas largas de observaciones. |
+| `average` | Usa la distancia promedio entre todos los pares de puntos de ambos clusters. Es una opción balanceada. |
+| `ward.D2` | Une clusters buscando minimizar el aumento de varianza interna. Suele producir clusters homogéneos y bien separados. Es especialmente recomendable con distancia euclídea. |
+| `centroid` | Calcula la distancia entre los centroides de los clusters. |
+| `mcquitty` | Usa un promedio ponderado simple entre distancias de clusters. |
+
+Para este ejercicio, una configuración inicial recomendable es **`ward.D2` con distancia euclídea**. Luego conviene comparar contra **`average`** o **`complete`** para evaluar si cambia la estructura de grupos.
 
 ## Licencia
 
