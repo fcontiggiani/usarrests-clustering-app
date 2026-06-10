@@ -94,21 +94,6 @@ Tambien se puede abrir el archivo `app.R` en RStudio y presionar **Run App**.
    - El plano PCA resume el espacio multivariado en dos dimensiones.
    - Las regiones coloreadas son una aproximacion visual por cercania al centroide de cada cluster en el plano PCA.
 
-## Subir a GitHub
-
-Crear un repositorio nuevo y ejecutar desde la terminal:
-
-```bash
-git init
-git add .
-git commit -m "Agregar app Shiny de clustering con USArrests"
-git branch -M main
-git remote add origin https://github.com/fcontiggiani/usarrests-clustering-app.git
-git push -u origin main
-```
-
-Reemplazar `USUARIO` y `NOMBRE-DEL-REPOSITORIO` por los datos del repositorio creado.
-
 ## Notas metodologicas
 
 - La decision de estandarizar modifica fuertemente los resultados cuando las variables tienen escalas distintas.
