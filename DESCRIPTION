@@ -1,0 +1,13 @@
+Package: usarrests-clustering-app
+Type: Shiny
+Title: Analisis interactivo de clusters con USArrests
+Version: 0.1.0
+Authors@R: person("Federico", "Contiggiani", email = "federico.contiggiani@gmail.com", role = c("aut", "cre"))
+Description: Aplicacion Shiny para explorar clustering con datasets::USArrests, matrices de covarianza y correlacion, medidas de distancia, evaluacion del numero optimo de clusters, K-Means y clustering jerarquico aglomerativo.
+License: MIT
+Encoding: UTF-8
+Depends: R (>= 4.0.0)
+Imports:
+    shiny,
+    ggplot2,
+    cluster
